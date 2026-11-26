@@ -13,7 +13,7 @@
     ],
     "require": {
         "php": ">=5.1.0",
-        "yoya/io_bit": "~2.4.0",
+        "yoya/io_bit": "~2.4.0 || ^4.0",
         "yoya/io_isobmff": "~2.0"
     },
     "autoload": {
