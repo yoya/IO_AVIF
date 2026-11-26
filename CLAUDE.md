@@ -46,6 +46,6 @@ IO_ISOBMFF・IO_Bit・IO_ICC は vendor/ (composer install) か include_path か
 
 - Packagist には io_icc → io_isobmff → io_avif の順に出す。io_avif は io_isobmff の新しい版が Packagist に出てから出す。
 - io_isobmff のメジャーバージョンが上がったら、composer.json の `yoya/io_isobmff` の制約がそれを許すように直す。
-  現在の `"yoya/io_isobmff": "~2.0"` は 3.x 以降を選べず、IO_ISOBMFF 3.x の修正が届かない (`yoya/io_bit` の `^4.0` も、IO_ISOBMFF 2.x が IO_Bit 2.x を要求するので選ばれない)。
+  今は `"yoya/io_isobmff": "~2.0 || ^4.0"`。IO_ISOBMFF 3.x は選ばない (3.0 は Packagist 上の IO_ICC と両立せずインストールできない)。
 
 公開する文書 (コミットメッセージ、リリースノート、README、Wiki) には、`./tmp/` 由来のファイル名や中身を入れない。
