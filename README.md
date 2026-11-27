@@ -111,3 +111,9 @@ PHP から使う方法 (`parse`, `build`, `getBoxesByTypes` など) は IO_ISOBM
 - https://aomediacodec.github.io/av1-avif/
 - https://github.com/AOMediaCodec/av1-avif/wiki
 - https://github.com/yoya/IO_ISOBMFF
+
+## IO_Bit の利用箇所
+
+Composer では `yoya/io_bit` を直接要求します。box のバイナリ処理で `IO_Bit` を呼ぶのは、親クラスの `IO_ISOBMFF` です。
+
+[IO_Bit Wiki](https://github.com/yoya/IO_Bit/wiki)
