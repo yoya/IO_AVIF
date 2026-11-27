@@ -1,7 +1,7 @@
 <?php
 
 /*
-  IO_AVIF class - v3.0
+  IO_AVIF class - v3.1
   (c) 2017/07/26 yoya@awm.jp
   ref) https://github.com/AOMediaCodec/av1-avif/wiki
  */
