@@ -520,5 +520,43 @@ foreach ($names as $name) {
     check("truncated sweep $name", $expect, $actual);
 }
 
+/*
+ * sample tools on the test data: exit status 0, no PHP warnings
+ */
+// [exit code, stdout, PHP errors]
+function sampleRun($script, $args) {
+    global $root;
+    list($code, $out, $err) = runPHP(array_merge(["$root/sample/$script"], $args));
+    return [$code, $out, phpErrors($err.$out)];
+}
+foreach (['single.avif', 'alpha.avif', 'profile2.avif'] as $name) {
+    $path = "$dataDir/$name";
+    $data = file_get_contents($path);
+    foreach ([['avifdump.php', []], ['avifdump.php', ['-t']], ['avifdump.php', ['-h']], ['aviftree.php', []]] as $run) {
+        list($script, $args) = $run;
+        list($code, $out, $errors) = sampleRun($script, array_merge(['-f', $path], $args));
+        check("$script ".implode(' ', $args)." $name", [0, [], true], [$code, $errors, strlen($out) > 0]);
+    }
+    list($code, $out, $errors) = sampleRun('avifrebuild.php', ['-f', $path]);
+    check("avifrebuild.php $name", [0, [], bin2hex($data)], [$code, $errors, bin2hex($out)]);
+    list($code, $out, $errors) = sampleRun('avifdelbox.php', ['-f', $path, '-t', 'pixi']);
+    check("avifdelbox.php $name", [0, [], false, itemData($data)], [$code, $errors, strpos($out, 'pixi'), itemData($out)]);
+    list($code, $out, $errors) = sampleRun('avifaddiccp.php', ['-f', $path, '-p', "$dataDir/tiny.icc"]);
+    $props = firstBox(parseAVIF($out), 'ipco')['boxList'];
+    check("avifaddiccp.php $name", [0, [], 'prof', itemData($data)],
+          [$code, $errors, $props[count($props) - 1]['subtype'], itemData($out)]);
+}
+list($code, $out, $errors) = sampleRun('avifdump.php', ['-f', '-'] );
+check('avifdump.php stdin (empty)', [0, [], ''], [$code, $errors, $out]);
+$path = "$root/avif-samples/bbb_4k.avif";
+list($code, $out, $errors) = sampleRun('avifrebuild.php', ['-f', $path]);
+check('avifrebuild.php bbb_4k.avif', [0, [], md5_file($path)], [$code, $errors, md5($out)]);
+list($code, $out, $errors) = sampleRun('aviftree.php', ['-f', $path]);
+check('aviftree.php bbb_4k.avif', [0, [], true], [$code, $errors, strpos($out, "[1]: pitm type:av01 ref:0 offset:409 length:30980\n") !== false]);
+foreach (['avifdump.php', 'aviftree.php', 'avifrebuild.php'] as $script) {
+    list($code, $out, $errors) = sampleRun($script, ['-f', "$dataDir/truncated.avif"]);
+    check("$script truncated.avif", [1, [], 0], [$code, $errors, strpos($out, 'ERROR: ')]);
+}
+
 echo "passed: $passed, failed: $failed".PHP_EOL;
 exit($failed ? 1 : 0);
