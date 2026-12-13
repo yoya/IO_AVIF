@@ -44,7 +44,7 @@ type:meta(offset:32 len:305):Information about items
 (omit)
 ```
 
-- aviftree.php (list of properties and items)
+- aviftree.php (properties and items). Add `-v` to list the profile, level, tier, bit depth and monochrome flag of each av1C in file order.
 
 ```
 % php vendor/yoya/io_avif/sample/aviftree.php -f input.avif
@@ -95,7 +95,6 @@ For use from PHP (`parse`, `build`, `getBoxesByTypes`, ...), see the IO_ISOBMFF 
 # Known limitations
 
 - The limitations of IO_ISOBMFF apply as they are (see "Known limitations" in the IO_ISOBMFF README).
-- aviftree.php does not print the content of av1C (profile, bit depth, ...). Use avifdump.php to see it.
 - AVIF properties such as a1op, a1lx, lsel, clli and mdcv are not parsed (build writes their original bytes).
 
 # Test
