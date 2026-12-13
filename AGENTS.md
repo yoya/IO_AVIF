@@ -5,7 +5,7 @@ AVIF のバイナリを解釈・編集する PHP ライブラリ (IO_ISOBMFF を
 # 互換性
 
 IO_AVIF に依存するライブラリは無い (`../IO_*/composer.json` と require を grep して確認)。
-一方、IO_AVIF の挙動はほぼ IO_ISOBMFF で決まる。AVIF の不具合の多くは IO_ISOBMFF 側で直すことになるので、その場合は IO_ISOBMFF の CLAUDE.md に従う。
+一方、IO_AVIF の挙動はほぼ IO_ISOBMFF で決まる。AVIF の不具合の多くは IO_ISOBMFF 側で直すことになるので、その場合は IO_ISOBMFF の AGENTS.md に従う。
 
 - 既存の挙動を変える修正は、依存側 (`../IO_*`) での使われ方を grep で確かめてから行う。
 - 明らかなバグ修正以外で挙動が変わるもの (サンプルの出力形式、オプションなど) は、メジャーバージョンを上げて扱う。
