@@ -46,7 +46,7 @@ type:meta(offset:32 len:305):Information about items
 (omit)
 ```
 
-- aviftree.php (property と item の一覧)
+- aviftree.php (property と item の一覧。 `-v` で各 av1C のプロファイル、レベル、ティア、ビット深度、モノクロフラグを出現順に追加表示)
 
 ```
 % php vendor/yoya/io_avif/sample/aviftree.php -f input.avif
@@ -97,7 +97,6 @@ PHP から使う方法 (`parse`, `build`, `getBoxesByTypes` など) は IO_ISOBM
 # 既知の制限
 
 - IO_ISOBMFF の制限をそのまま受け継ぐ (IO_ISOBMFF の README の「既知の制限」を参照)。
-- aviftree.php は av1C の中身 (プロファイル、ビット深度など) を出さない。中身は avifdump.php で見る。
 - a1op, a1lx, lsel, clli, mdcv などの AVIF 向けの property は解釈しない (build では元のバイト列のまま書く)。
 
 # Test

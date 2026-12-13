@@ -558,5 +558,11 @@ foreach (['avifdump.php', 'aviftree.php', 'avifrebuild.php'] as $script) {
     check("$script truncated.avif", [1, [], 0], [$code, $errors, strpos($out, 'ERROR: ')]);
 }
 
+foreach (['single.avif' => 'bitdepth:8 monochrome:0', 'alpha.avif' => 'bitdepth:10 monochrome:1',
+          'profile2.avif' => 'bitdepth:12 monochrome:0'] as $name => $fields) {
+    list($code, $out, $errors) = sampleRun('aviftree.php', ['-f', "$dataDir/$name", '-v']);
+    check("aviftree -v $name", [0, [], true], [$code, $errors, strpos($out, $fields) !== false]);
+}
+
 echo "passed: $passed, failed: $failed".PHP_EOL;
 exit($failed ? 1 : 0);

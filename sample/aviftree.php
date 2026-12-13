@@ -6,10 +6,10 @@ if (is_readable('vendor/autoload.php')) {
     require_once 'IO/AVIF.php';
 }
 
-$options = getopt("f:");
+$options = getopt("f:v");
 
 if (! isset($options['f'])) {
-    fprintf(STDERR, "Usage: php aviftree.php -f <avif_file>\n");
+    fprintf(STDERR, "Usage: php aviftree.php -f <avif_file> [-v]\n");
     fprintf(STDERR, "ex) php aviftree.php -f input.avif\n");
     exit(1);
 }
@@ -34,3 +34,11 @@ try {
 }
 
 $avif->tree();
+if (isset($options['v'])) {
+    foreach ($avif->getBoxesByTypes(['av1C']) as $i => $config) {
+        $depth = $config['high_bitdepth'] ? ($config['twelve_bit'] ? 12 : 10) : 8;
+        printf("av1C[%d] profile:%d level:%d tier:%d bitdepth:%d monochrome:%d\n",
+               $i + 1, $config['seq_profile'], $config['seq_level_idx_0'],
+               $config['seq_tier_0'], $depth, $config['monochrome']);
+    }
+}
